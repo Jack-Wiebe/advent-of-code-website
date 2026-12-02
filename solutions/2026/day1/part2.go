@@ -14,7 +14,7 @@ func Part2() (int, error) {
 		return -1, err
 	}
 
-	var gizmos = make(map[int]int)
+	var inventory = make(map[int]int)
 
 	for scanner.Scan() {
 
@@ -26,17 +26,17 @@ func Part2() (int, error) {
 			return -1, err
 		}
 
-		gizmos[integer] = gizmos[integer] + 1
+		inventory[integer] = inventory[integer] + 1
 
 	}
 
-	sortedKeys := make([]int, 0, len(gizmos))
-	for k := range gizmos {
+	sortedKeys := make([]int, 0, len(inventory))
+	for k := range inventory {
 		sortedKeys = append(sortedKeys, k)
 	}
 
 	sort.Slice(sortedKeys, func(i, j int) bool {
-		return gizmos[sortedKeys[i]] < gizmos[sortedKeys[j]]
+		return inventory[sortedKeys[i]] < inventory[sortedKeys[j]]
 	})
 
 	output := sortedKeys[0] * sortedKeys[1] * sortedKeys[2]
