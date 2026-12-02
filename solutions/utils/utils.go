@@ -18,11 +18,11 @@ func AbsInt(x int) int {
 }
 
 func Mod(x int, m int) int {
-    result := x % m
-    if result < 0 {
-        result += m
-    }
-    return result
+	result := x % m
+	if result < 0 {
+		result += m
+	}
+	return result
 }
 
 func Contains[T comparable](input []T, value T) bool {
@@ -35,36 +35,35 @@ func Contains[T comparable](input []T, value T) bool {
 }
 
 func ExtendSliceLength[T any](slice []T, minLength int, fillValue T) []T {
-    if minLength <= len(slice) {
-        return slice
-    }
-    delta := minLength - len(slice)
-    for range(delta) {
-        slice = append(slice, fillValue)
-    }
-    return slice
+	if minLength <= len(slice) {
+		return slice
+	}
+	delta := minLength - len(slice)
+	for range delta {
+		slice = append(slice, fillValue)
+	}
+	return slice
 }
 
 func DynamicSet[T any](slice []T, value T, index ...int) []T {
-    idx := len(slice)
-    if len(index) > 0 {
-        idx = index[0]
-    }
-    slice = ExtendSliceLength(slice, idx+1, *new(T))
-    slice[idx] = value
-    return slice
+	idx := len(slice)
+	if len(index) > 0 {
+		idx = index[0]
+	}
+	slice = ExtendSliceLength(slice, idx+1, *new(T))
+	slice[idx] = value
+	return slice
 }
 
-
 func RemoveElement[T comparable](slice []T, index int) []T {
-    return append(slice[:index], slice[index+1:]...)
+	return append(slice[:index], slice[index+1:]...)
 }
 
 func ReplaceElement[T comparable](slice []T, index int, newElement T) []T {
-    if index >= 0 && index < len(slice) {
-        slice[index] = newElement
-    }
-    return slice
+	if index >= 0 && index < len(slice) {
+		slice[index] = newElement
+	}
+	return slice
 }
 
 func MoveElement[T any](input []T, fromIndex int, toIndex int) []T {
@@ -77,12 +76,12 @@ func MoveElement[T any](input []T, fromIndex int, toIndex int) []T {
 }
 
 func IndexOf[T comparable](slice []T, element T) int {
-    for i, v := range slice {
-        if v == element {
-            return i
-        }
-    }
-    return -1
+	for i, v := range slice {
+		if v == element {
+			return i
+		}
+	}
+	return -1
 }
 
 func Splice[T any](slice []T, index int) []T {
@@ -94,27 +93,27 @@ func Splice[T any](slice []T, index int) []T {
 }
 
 func GridToString(grid [][]rune) string {
-    if grid == nil {
-        return "nil"
-    }
-    if len(grid) == 0 {
-        return "[]"
-    }
+	if grid == nil {
+		return "nil"
+	}
+	if len(grid) == 0 {
+		return "[]"
+	}
 
-    var sb strings.Builder
-    for i, row := range grid {
-        if i > 0 {
-            sb.WriteString("\n")
-        }
-        for _, ch := range row {
-            if ch == 0 {
-                sb.WriteString("·") // Show zeros as dots
-            } else {
-                sb.WriteRune(ch)
-            }
-        }
-    }
-    return sb.String()
+	var sb strings.Builder
+	for i, row := range grid {
+		if i > 0 {
+			sb.WriteString("\n")
+		}
+		for _, ch := range row {
+			if ch == 0 {
+				sb.WriteString("·") // Show zeros as dots
+			} else {
+				sb.WriteRune(ch)
+			}
+		}
+	}
+	return sb.String()
 }
 
 func ReadFile(fileName ...string) (*bufio.Scanner, error) {
@@ -122,28 +121,28 @@ func ReadFile(fileName ...string) (*bufio.Scanner, error) {
 	fn := "input"
 
 	if len(fileName) > 0 && fileName[0] != "" {
-        fn = fileName[0]
-    }
-    file, err := os.Open(fn)
-    if err != nil {
-        return nil, err
-    }
-    defer file.Close()
+		fn = fileName[0]
+	}
+	file, err := os.Open(fn)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
 
-    content, err := io.ReadAll(file)
-    if err != nil {
-        return nil, err
-    }
+	content, err := io.ReadAll(file)
+	if err != nil {
+		return nil, err
+	}
 
-    return bufio.NewScanner(strings.NewReader(string(content))), nil
+	return bufio.NewScanner(strings.NewReader(string(content))), nil
 }
 
 func OutputJSON(result types.SolutionOutput) {
-    jsonData, err := json.Marshal(result)
-    if err != nil {
-        // Fallback to plain text if JSON fails
-        fmt.Printf("Error: %v\n", err)
-        return
-    }
-    fmt.Println(string(jsonData))
+	jsonData, err := json.Marshal(result)
+	if err != nil {
+		// Fallback to plain text if JSON fails
+		fmt.Printf("Error: %v\n", err)
+		return
+	}
+	fmt.Println(string(jsonData))
 }
